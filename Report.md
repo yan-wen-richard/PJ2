@@ -2,9 +2,9 @@
 
 姓名：文言  
 学号：21307130037  
-课程：神经网络与深度学习
-Github: https://github.com/yan-wen-richard/PJ2
-模型权重：
+课程：神经网络与深度学习  
+Github: https://github.com/yan-wen-richard/PJ2  
+模型权重：https://modelscope.cn/models/mozhuwwww/PJ2/files
 
 ## 实验设计
 
@@ -19,7 +19,7 @@ Baseline 采用当前 `myCNNModel`，并尽量固定训练策略，使后续所�
 | Residual connection | `res=True` |
 | Dropout | `dropout=0.8` |
 | Activation | `ReLU()` 作为默认基线激活函数 |
-| Optimizer | `SGD(lr=0.01, momentum=0.0, weight_decay=0.0)`  Vanilla SGD without momentum and weight decay.
+| Optimizer | `SGD(lr=0.01, momentum=0.0, weight_decay=0.0)` |
 | Scheduler | `MultiStepLR(milestones=[50, 70, 120, 200, 500, 1000, 2500, 3000], gamma=0.1)` |
 | Loss | `nn.CrossEntropyLoss()` |
 | Batch size | `128` |
@@ -47,14 +47,14 @@ Baseline 采用当前 `myCNNModel`，并尽量固定训练策略，使后续所�
 | Exp-N2 | `cfg=[64, 128, 256, 512]` | 4709706 |  0.7932 | 0.7886 | 73.28s | 25  |  |
 | Exp-N3 | `cfg=[128, 256, 512, 512]` |  9322122| 0.8202 | 0.8162 | 103.39s | 25 |  |
 
-分析：随着cfg增加，neurons增加，总参数量增大，单epoch训练时间自然增大。但最终测试质量并不单纯随神经元个数增多变好。
+分析：随着 `cfg` 增大，模型参数量和单 epoch 训练时间都会增加，但最终测试性能并不总是随神经元个数增多而持续提升。
 
 #### 2.2 Loss Functions 对比
 
-该组实验用于比较标准交叉熵与带 `label smoothing` （带正则化的）的交叉熵在泛化能力上的差异。
+该组实验用于比较标准交叉熵与带 `label smoothing` 的交叉熵在泛化能力上的差异。
 
 - `CrossEntropyLoss` 采用 one-hot 硬标签；
-- `LabelSmoothingCrossEntropy` 在目标分布中加入平滑项，可视为一种 loss-level regularization；
+- `LabelSmoothingCrossEntropy` 在目标分布中加入平滑项，可视为一种 loss-level regularization。
 
 
 | 实验编号 | 配置 | Best validation accuracy | Final test accuracy | 单 epoch 训练时间 | Best epoch | 备注 |
@@ -62,7 +62,7 @@ Baseline 采用当前 `myCNNModel`，并尽量固定训练策略，使后续所�
 | Exp-L1 | `nn.CrossEntropyLoss()` |  0.8174 | 0.8154 | 28.68s |  39 |  |
 | Exp-L2 | `LabelSmoothingCrossEntropy(smoothing=0.1)` |0.77  | 0.7782 |  40.42| 32 |  |
 
-在本对比实验中，引入正则化反而导致了测试性能下滑，以及提前收敛。可被视为欠拟合阶段引入参数正则化的负效果。
+在本对比实验中，引入 label smoothing 后测试性能反而下降，并且收敛提前出现，说明在当前设置下额外正则化并未带来更好的泛化表现。
 
 
 #### 2.3 Activation 对比
@@ -88,7 +88,7 @@ Baseline 采用当前 `myCNNModel`，并尽量固定训练策略，使后续所�
 | Exp-A2 | `nn.LeakyReLU(negative_slope=0.01)` | 0.7704 |  0.774 | 58.39 | 23 |  |
 | Exp-A3 | `nn.ELU(alpha=1.0)` |  0.7542| 0.7442 | 62.74|20  |  |
 
-可以看到随着更复杂的activation替换，会导致epoch训练速度变慢。
+可以看到，使用更复杂的激活函数后，单 epoch 训练速度会明显变慢。
 
 #### 2.4 Optimizer 对比
 
@@ -101,6 +101,8 @@ Baseline 采用当前 `myCNNModel`，并尽量固定训练策略，使后续所�
 | Exp-O2 | `Adam(lr=lr, weight_decay=5e-3)` | 0.5178 | 0.5104 | 71.18 | 17 |  |
 | Exp-O3 | `AdamW(lr=lr, weight_decay=5e-3)` | 0.8534 | 0.8444 | 40.95 |40  |  |
 | Exp-O4 | `RMSprop(lr=lr, momentum=0.9, weight_decay=5e-4)` |  0.1564 | 0.158 |  12.04|11  |  |
+
+可以看到，在CIFAR10比较简单的数据集上，最原始的，不含momentum和 weight decay的SGD算法也有不错表现；更先进的AdamW会有更佳表现。
 
 ### 3. 实验组织原则
 
@@ -126,31 +128,28 @@ Baseline 采用当前 `myCNNModel`，并尽量固定训练策略，使后续所�
 | `visualize_feature_maps_all_in_one(model, x, layer_indices=range(8), max_maps=16)` | 中间层 feature maps | 对给定输入图片 `x`，用 forward hook 抓取不同层的输出激活图，观察图像经过不同卷积块和池化层后的特征响应。 |
 | `show_grad_cam_overlays(model, x, target_class=label, layer_names=layer_names, orig_img=orig_img)` | Grad-CAM 类别激活热力图 | 对指定类别做反向传播，根据梯度加权 feature maps，生成热力图并叠加到原图上，用于解释模型分类时关注的图像区域。 |
 
-- 第一层卷积核可视化；
-
-展示的是模型最底层卷积核学到的局部模式。第一层输入仍然是 RGB 图像，因此每个 filter 可以被显示为一个很小的彩色图块。该图可以帮助判断模型是否学到了边缘、颜色组合、纹理等低级视觉特征。
-![alt text](image-1.png)
-这是Baseline模型第 1 个 convBlock 里的第 1 个 Conv2d的32个卷积核。
-可以观测到每个卷积核学习到的色彩分布和侧重都有所不同，展示了对不同图像内容的关注度。
-
-`visualize_by_input_channel` 则更适合分析更深层的卷积核。深层卷积核的输入通道已经不再是 RGB，而是上一层产生的 feature channels，因此不能直接显示成普通彩色图像。该函数通过固定输入通道、展示所有输出 filters 在该通道上的权重片，帮助观察不同 feature channels 如何参与后续特征组合。
-![alt text](image-2.png)
-
-`visualize_feature_maps_all_in_one` 展示的是给定输入图像在网络中传播时的实际激活结果。与 filter visualization 不同，它不是看参数本身，而是看某张图片经过模型后在各层产生了哪些响应。浅层 feature maps 通常更接近边缘、颜色和纹理，深层 feature maps 则更偏向抽象的局部语义结构。
-![alt text](image-3.png)
-
-`show_grad_cam_overlays` 用于做 network interpretation。它通过 Grad-CAM 生成目标类别对应的热力图，并叠加到原始图片上，从而观察模型在进行分类决策时主要关注图片中的哪些区域。如果模型分类合理，热力图通常应集中在目标物体附近，而不是背景区域。
-![alt text](image-4.png)
+- 第一层卷积核可视化：展示模型最底层卷积核学到的局部模式。第一层输入仍然是 RGB 图像，因此每个 filter 可以被显示为一个很小的彩色图块。该图可以帮助判断模型是否学到了边缘、颜色组合、纹理等低级视觉特征。
+  ![alt text](image-1.png)
+  这是Baseline模型第 1 个 convBlock 里的第 1 个 Conv2d的32个卷积核。
+  可以观测到每个卷积核学习到的色彩分布和侧重都有所不同，展示了对不同图像内容的关注度。
+- `visualize_by_input_channel` 分析更深层的卷积核。深层卷积核的输入通道已经不再是 RGB，而是上一层产生的 feature channels，因此不能直接显示成普通彩色图像。该函数通过固定输入通道、展示所有输出 filters 在该通道上的权重片，帮助观察不同 feature channels 如何参与后续特征组合。
+  ![alt text](image-2.png)
+- `visualize_feature_maps_all_in_one` 展示给定输入图像在网络中传播时的实际激活结果。与 filter visualization 不同，它不是看参数本身，而是看某张图片经过模型后在各层产生了哪些响应。浅层 feature maps 通常更接近边缘、颜色和纹理，深层 feature maps 则更偏向抽象的局部语义结构。
+  ![alt text](image-3.png)
+- `show_grad_cam_overlays` 通过 Grad-CAM 生成目标类别对应的热力图，并叠加到原始图片上，从而观察模型在进行分类决策时主要关注图片中的哪些区域。如果模型分类合理，热力图通常应集中在目标物体附近，而不是背景区域。
+  ![alt text](image-4.png)
 
 
 
-实验发现：验证集准确率总会比测试集准确率高一点，原因如下：1. 因为验证集的反馈信号虽然不是直接指导模型去逼近验证集数据分布，但这种反馈还是隐含了验证集的大体方向，会简介影响模型训练。2. 早停机制是连续patient个epoch，模型验证无提升，则停止。故而最后会自动选最好的那个模型，自然验证集上测试结果较好。
+#### 实验发现：验证集准确率通常会略高于测试集准确率。
+
+主要原因有两个。第一，验证集虽然不直接参与参数更新，但其反馈会在一定程度上影响模型选择和训练过程。第二，早停机制通常会在验证集表现最好的那个 epoch 保存模型，因此最终报告的验证集指标往往优于测试集指标。
 
 ---
 
 ## 实验二：VGG-A with Batch Normalization
 
-本实验对应项目要求中的 `2.2 VGG-A with and without BN` 和 `2.3 How does BN help optimization`。实验目标是比较原始 `VGG_A` 与加入 Batch Normalization 的 `VGG_A_BatchNorm` 在训练表现、验证准确率和 loss landscape proxy 上的差异。
+本实验对应项目要求中的 `2.2 VGG-A with and without BN` 和 `2.3 How does BN help optimization?`，目标是比较原始 `VGG_A` 与加入 Batch Normalization 的 `VGG_A_BatchNorm` 在训练表现、验证准确率和 loss landscape 上的差异。
 
 ### 2.2 VGG-A with and without BN
 
@@ -184,8 +183,6 @@ Conv2d -> BatchNorm2d -> ReLU -> MaxPool
 | Random seed | 2020 |
 | Device | CPU |
 | 输出目录 | `Project-2/sec2_VGG_BatchNorm/saved_models` |
-
-PDF 中给出的 `[1e-3, 2e-3, 1e-4, 5e-4]` 是示例学习率列表。本次正式 100 epoch 实验选取 `1e-3, 1e-4, 5e-4`，并在报告中明确记录该选择。
 
 #### 训练命令与产物
 
@@ -233,9 +230,14 @@ saved_models/VGG-A with BN/lr_1e-03/
 
 从验证准确率看，加入 BN 后在 `1e-3` 和 `5e-4` 两个 learning rates 下有明显提升。`lr=1e-3` 时，VGG-A 的 best validation accuracy 为 57.7%，VGG-A+BN 达到 65.0%；`lr=5e-4` 时，VGG-A 为 57.9%，VGG-A+BN 达到 64.7%。这说明 BN 对 VGG-A 的优化过程有帮助，使模型在相同训练集规模和 epoch 数下达到更好的验证表现。
 
-从参数量看，BN 只让参数量从 9,750,922 增加到 9,756,426，额外增加 5,504 个参数。这个增量来自每个 BN 通道的可学习 `gamma` 和 `beta`，相对于整个模型很小。因此性能提升主要不是来自模型容量显著增加，而是来自 BN 对中间激活分布和优化过程的改善。
+从参数量看，BN 只让参数量从 9,750,922 增加到 9,756,426，额外增加 5,504 个参数。这个增量来自每个 BN 通道的可学习 `gamma` 和 `beta`，相对于整个模型很小。因此，性能提升主要不是来自模型容量显著增加，而是来自 BN 对中间激活分布和优化过程的改善。
 
-从训练和验证 loss 看，所有设置都有不同程度的过拟合现象：训练 loss 已经接近 0，但验证 loss 仍然较高。原因之一是本实验只使用 5000 张训练样本，并且模型参数量接近 1000 万，模型容量相对 partial dataset 偏大。因此本节结果更适合用于比较 BN 对优化和验证表现的影响，而不是作为全量 CIFAR-10 的最终性能。
+进一步总结本节实验，可以得到以下结论：
+
+1. 加入 BN 后网络结构多了 `BatchNorm2d` 层，但参数量只从 9,750,922 增加到 9,756,426，额外参数非常少。
+2. 在 `1e-3` 和 `5e-4` 这两个 learning rates 下，VGG-A+BN 的验证准确率明显高于 VGG-A，说明 BN 在当前设置下提升了模型可优化性。
+3. BN 模型在训练过程中通常能更快把训练 loss 降低到接近 0，同时验证准确率达到更高水平。
+4. BN 模型的最佳 epoch 往往不比 baseline 更早，说明 BN 并不是简单地让模型“更快结束训练”，而是让模型在更长的训练过程中持续保持有效优化。
 
 ### 2.3 How does BN help optimization?
 
@@ -251,7 +253,53 @@ nn.ReLU(True)
 
 直观上，BN 使每层输入分布更加稳定，减少了深层网络训练过程中激活分布剧烈变化带来的优化困难。从实验结果看，BN 在合适 learning rate 下提升了验证准确率，并使训练 loss 更快下降。
 
-为了进一步观察优化过程，本实验记录了 step-level training loss，并计算了 `max_grad_diff_over_distance`。该指标越大，说明不同 epoch 间最后一层分类器梯度变化更大。结果显示 BN 模型在 `1e-3` 和 `5e-4` 下该指标较大，说明 BN 改变了优化动态；同时这些设置下验证准确率也更高，说明较大的梯度变化并不必然代表更差的优化，而需要结合 loss 下降和验证表现共同判断。
+为了进一步观察优化过程，本实验不仅记录了 step-level training loss，还从现有结果中额外生成了三个分析图：`loss std per epoch`、`validation accuracy band` 和 `max gradient difference over distance` 柱状图。这些图对应 notebook `plot_metrics.ipynb` 里已有的分析思路，但这里直接基于正式 100 epoch 实验保存的 `loss.npy`、`acc.npy` 和 `maxgraddist.npy` 重新生成。
+
+#### Loss Stability
+
+对于每个 epoch，本实验计算该 epoch 内所有 batch loss 的标准差，作为该 epoch 内部训练波动的度量。值越小，说明同一 epoch 内 loss 波动越小，优化更稳定。
+
+![Loss Stability](sec2_VGG_BatchNorm/saved_models/comparison/loss_std_fill_between.png)
+
+对应统计如下：
+
+| Model | Mean of loss-std curve | Peak loss-std | Final mean loss-std |
+| --- | --- | --- | --- |
+| VGG-A without BN | 0.030392 | 0.103425 | 0.008513 |
+| VGG-A with BN | 0.017256 | 0.494725 | 0.003531 |
+
+可以看到，BN 的平均 loss-std 更低，最终 epoch 的平均波动也更低，说明在绝大多数训练阶段，BN 模型的 batch-level loss 更稳定。需要注意的是，BN 在训练最早期出现了一个很高的瞬时峰值，因此它的 peak loss-std 更大；但这更像是起始阶段的短暂调整，而不是整体训练更不稳定。
+
+#### Validation Accuracy Band
+
+为了观察不同 learning rates 对验证准确率的影响范围，将三个 learning rates 下的验证准确率按 epoch 取均值、最小值和最大值，得到 accuracy band。
+
+![Validation Accuracy Band](sec2_VGG_BatchNorm/saved_models/comparison/val_accuracy_band.png)
+
+对应统计如下：
+
+| Model | Best peak accuracy | Peak of mean accuracy curve | Final mean accuracy |
+| --- | --- | --- | --- |
+| VGG-A without BN | 57.9% | 57.33% | 56.07% |
+| VGG-A with BN | 65.0% | 61.90% | 61.23% |
+
+这个图比单条 accuracy 曲线更能说明 BN 对 learning rate 选择的整体影响。VGG-A+BN 的平均 accuracy 曲线整体高于 VGG-A，并且在大多数 epoch 上都保持更高的 upper bound，说明在多个 learning rates 上 BN 都带来了比较一致的准确率收益。
+
+#### Maximum Gradient Difference over Distance
+
+我们还统计了 `max_grad_diff_over_distance`，即按 epoch 比较最后一层分类器梯度变化时，最大梯度差与 epoch 间隔的比值。该指标用于衡量梯度变化幅度。
+
+![Max Gradient Difference](sec2_VGG_BatchNorm/saved_models/comparison/max_grad_diff_bar.png)
+
+对应数值如下：
+
+| Learning rate | VGG-A without BN | VGG-A with BN |
+| --- | --- | --- |
+| `1e-3` | 5.77 | 13.95 |
+| `1e-4` | 9.53 | 7.50 |
+| `5e-4` | 6.65 | 11.90 |
+
+该指标显示，BN 明显改变了梯度动态：在 `1e-3` 和 `5e-4` 下，BN 的梯度差更大；而在 `1e-4` 下，BN 反而更小。这说明 BN 对优化的影响不是单方向的“让所有梯度都更小”，而是重塑了优化轨迹。结合验证准确率可以看到，在 `1e-3` 和 `5e-4` 下，虽然 BN 的梯度变化更大，但模型验证表现也更好，说明这种变化更可能是有效的参数更新，而不是单纯的优化震荡。
 
 ### 2.3.1 Loss Landscape
 
@@ -292,6 +340,4 @@ Loss landscape 图通过以下命令从已保存的 `loss.npy` 生成：
 
 从图中可以看到，VGG-A+BN 的 mean loss 在早期下降更快，说明 BN 使模型在训练初期更容易优化。BN 的平均 loss band width 为 0.132137，小于不加 BN 的 0.279238，说明在本实验所选的三个 learning rates 下，BN 的整体训练 loss 对 learning rate 的平均敏感性更低。
 
-同时，BN 的最大 band width 高于不加 BN，这主要来自训练初期不同 learning rates 的短暂差异。因此该图不能简单解释为“BN 在所有 step 上都更平滑”，更准确的结论是：BN 在本实验中明显加快了 early-stage loss 下降，并在平均意义上减少了不同 learning rates 下训练 loss 的波动范围，但局部 step 上仍可能出现较大的差异。
-
-综合 2.2 和 2.3 的结果，BN 在当前 partial CIFAR-10 设置下提升了 VGG-A 的验证准确率，并改善了 loss 下降速度。由于本实验使用 partial dataset，且模型容量较大，最终验证 loss 仍显示出过拟合风险；如果要得到更稳健的最终精度结论，应在更大训练集或完整 CIFAR-10 上继续验证。
+综合以上结果，BN 在当前 partial CIFAR-10 设置下提升了 VGG-A 的验证准确率，改善了 early-stage loss 下降速度，并在平均意义上降低了同一 epoch 内 batch loss 的波动。与此同时，BN 也重塑了不同 learning rates 下的梯度变化模式，说明它对优化的帮助不仅体现在“收敛更快”，还体现在“优化轨迹发生了更有利的重参数化变化”。
