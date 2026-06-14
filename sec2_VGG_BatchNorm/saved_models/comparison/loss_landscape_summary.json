@@ -1,0 +1,43 @@
+{
+  "method": "loaded_saved_step_losses",
+  "saved_models_dir": "/Users/wy/Documents/\u795e\u7ecf\u7f51\u7edc\u4e0e\u6df1\u5ea6\u5b66\u4e60/DATA130011-nndl-project-main/Project-2/sec2_VGG_BatchNorm/saved_models",
+  "output_path": "/Users/wy/Documents/\u795e\u7ecf\u7f51\u7edc\u4e0e\u6df1\u5ea6\u5b66\u4e60/DATA130011-nndl-project-main/Project-2/sec2_VGG_BatchNorm/saved_models/comparison/loss_landscape.png",
+  "vgg_a": {
+    "step_count": 2000,
+    "learning_rates": [
+      0.001,
+      0.0001,
+      0.0005
+    ],
+    "mean_band_width": 0.27923817525424965,
+    "max_band_width": 1.171096920967102,
+    "final_band_width": 0.0027398644015192986,
+    "final_min_loss": 0.0007019778713583946,
+    "final_max_loss": 0.003441842272877693,
+    "final_mean_loss": 0.0017007195468371112,
+    "sources": [
+      "Project-2/sec2_VGG_BatchNorm/saved_models/VGG-A without BN/lr_1e-03/loss.npy",
+      "Project-2/sec2_VGG_BatchNorm/saved_models/VGG-A without BN/lr_1e-04/loss.npy",
+      "Project-2/sec2_VGG_BatchNorm/saved_models/VGG-A without BN/lr_5e-04/loss.npy"
+    ]
+  },
+  "vgg_a_bn": {
+    "step_count": 2000,
+    "learning_rates": [
+      0.001,
+      0.0001,
+      0.0005
+    ],
+    "mean_band_width": 0.1321367758406145,
+    "max_band_width": 1.5788655281066895,
+    "final_band_width": 0.005512886265023553,
+    "final_min_loss": 7.830044523871038e-06,
+    "final_max_loss": 0.005520716309547424,
+    "final_mean_loss": 0.0018455977939690154,
+    "sources": [
+      "Project-2/sec2_VGG_BatchNorm/saved_models/VGG-A with BN/lr_1e-03/loss.npy",
+      "Project-2/sec2_VGG_BatchNorm/saved_models/VGG-A with BN/lr_1e-04/loss.npy",
+      "Project-2/sec2_VGG_BatchNorm/saved_models/VGG-A with BN/lr_5e-04/loss.npy"
+    ]
+  }
+}

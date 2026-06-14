@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "id": "Exp-N3"
+  },
+  "model": {
+    "class_name": "myCNNModel",
+    "kwargs": {
+      "num_classes": 10,
+      "cfg": [
+        128,
+        256,
+        512,
+        512
+      ],
+      "res": true,
+      "dropout": 0.8,
+      "activation_name": "relu"
+    },
+    "activation": "relu"
+  },
+  "optimizer": {
+    "class_name": "sgd",
+    "lr": 0.01,
+    "momentum": 0.0,
+    "weight_decay": 0.0
+  },
+  "scheduler": {
+    "class_name": "multistep",
+    "milestones": [
+      50,
+      70,
+      120,
+      200,
+      500,
+      1000,
+      2500,
+      3000
+    ],
+    "gamma": 0.1,
+    "last_epoch": -1
+  },
+  "criterion": {
+    "class_name": "cross_entropy"
+  },
+  "run": {
+    "batch_size": 128,
+    "num_epochs": 100,
+    "patience": 5,
+    "num_workers": 0,
+    "device": "mps",
+    "lr": 0.01
+  }
+}

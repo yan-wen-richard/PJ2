@@ -1,0 +1,36 @@
+{
+  "experiment": {
+    "id": "vgg_a_with_bn_lr_1e-04"
+  },
+  "model": {
+    "class_name": "VGG_A_BatchNorm",
+    "kwargs": {
+      "inp_ch": 3,
+      "num_classes": 10,
+      "init_weights": true
+    },
+    "batch_norm": true
+  },
+  "optimizer": {
+    "class_name": "adam",
+    "lr": 0.0001,
+    "weight_decay": 0.0
+  },
+  "criterion": {
+    "class_name": "cross_entropy"
+  },
+  "dataset": {
+    "name": "CIFAR10",
+    "data_root": "/Users/wy/Documents/神经网络与深度学习/DATA130011-nndl-project-main/Project-2/sec1_CIFAR10/data",
+    "train_items": 5000,
+    "val_items": 1000
+  },
+  "run": {
+    "batch_size": 256,
+    "num_epochs": 100,
+    "num_workers": 0,
+    "device": "mps",
+    "seed": 2020,
+    "learning_rate": 0.0001
+  }
+}

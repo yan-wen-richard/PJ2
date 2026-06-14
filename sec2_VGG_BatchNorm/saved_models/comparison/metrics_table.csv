@@ -1,0 +1,7 @@
+model,learning_rate,best_validation_accuracy_pct,best_epoch,final_validation_accuracy_pct,final_train_loss,final_validation_loss,max_grad_diff_over_distance,avg_epoch_time,train_seconds,model_parameters
+VGG-A without BN,1e-03,57.7,76,53.9,0.020746,3.360245,5.769581,2.400727,241.08,9750922
+VGG-A without BN,1e-04,57.8,47,57.1,0.000483,4.048061,9.527212,2.183691,219.34,9750922
+VGG-A without BN,5e-04,57.9,76,57.2,0.002434,3.511417,6.649615,2.07367,208.38,9750922
+VGG-A with BN,1e-03,65.0,76,62.7,0.017942,2.294106,13.949717,2.393686,240.24,9756426
+VGG-A with BN,1e-04,56.9,93,56.4,7e-06,2.349362,7.499474,2.342778,235.31,9756426
+VGG-A with BN,5e-04,64.7,83,64.6,8e-06,2.354259,11.901883,2.384155,239.51,9756426

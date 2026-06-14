@@ -1,0 +1,124 @@
+{
+  "experiment_group": "sec2_vgg_bn_comparison_100ep",
+  "runs": [
+    {
+      "model": "VGG-A without BN",
+      "learning_rate": "1e-03",
+      "best_validation_accuracy_pct": 57.7,
+      "best_epoch": 76,
+      "final_validation_accuracy_pct": 53.9,
+      "final_train_loss": 0.020746,
+      "final_validation_loss": 3.360245,
+      "max_grad_diff_over_distance": 5.769581,
+      "avg_epoch_time": 2.400727,
+      "train_seconds": 241.08,
+      "model_parameters": 9750922
+    },
+    {
+      "model": "VGG-A without BN",
+      "learning_rate": "1e-04",
+      "best_validation_accuracy_pct": 57.8,
+      "best_epoch": 47,
+      "final_validation_accuracy_pct": 57.1,
+      "final_train_loss": 0.000483,
+      "final_validation_loss": 4.048061,
+      "max_grad_diff_over_distance": 9.527212,
+      "avg_epoch_time": 2.183691,
+      "train_seconds": 219.34,
+      "model_parameters": 9750922
+    },
+    {
+      "model": "VGG-A without BN",
+      "learning_rate": "5e-04",
+      "best_validation_accuracy_pct": 57.9,
+      "best_epoch": 76,
+      "final_validation_accuracy_pct": 57.2,
+      "final_train_loss": 0.002434,
+      "final_validation_loss": 3.511417,
+      "max_grad_diff_over_distance": 6.649615,
+      "avg_epoch_time": 2.07367,
+      "train_seconds": 208.38,
+      "model_parameters": 9750922
+    },
+    {
+      "model": "VGG-A with BN",
+      "learning_rate": "1e-03",
+      "best_validation_accuracy_pct": 65.0,
+      "best_epoch": 76,
+      "final_validation_accuracy_pct": 62.7,
+      "final_train_loss": 0.017942,
+      "final_validation_loss": 2.294106,
+      "max_grad_diff_over_distance": 13.949717,
+      "avg_epoch_time": 2.393686,
+      "train_seconds": 240.24,
+      "model_parameters": 9756426
+    },
+    {
+      "model": "VGG-A with BN",
+      "learning_rate": "1e-04",
+      "best_validation_accuracy_pct": 56.9,
+      "best_epoch": 93,
+      "final_validation_accuracy_pct": 56.4,
+      "final_train_loss": 7e-06,
+      "final_validation_loss": 2.349362,
+      "max_grad_diff_over_distance": 7.499474,
+      "avg_epoch_time": 2.342778,
+      "train_seconds": 235.31,
+      "model_parameters": 9756426
+    },
+    {
+      "model": "VGG-A with BN",
+      "learning_rate": "5e-04",
+      "best_validation_accuracy_pct": 64.7,
+      "best_epoch": 83,
+      "final_validation_accuracy_pct": 64.6,
+      "final_train_loss": 8e-06,
+      "final_validation_loss": 2.354259,
+      "max_grad_diff_over_distance": 11.901883,
+      "avg_epoch_time": 2.384155,
+      "train_seconds": 239.51,
+      "model_parameters": 9756426
+    }
+  ],
+  "best_overall": {
+    "model": "VGG-A with BN",
+    "learning_rate": "1e-03",
+    "best_validation_accuracy_pct": 65.0,
+    "best_epoch": 76,
+    "final_validation_accuracy_pct": 62.7,
+    "final_train_loss": 0.017942,
+    "final_validation_loss": 2.294106,
+    "max_grad_diff_over_distance": 13.949717,
+    "avg_epoch_time": 2.393686,
+    "train_seconds": 240.24,
+    "model_parameters": 9756426
+  },
+  "best_by_model": {
+    "VGG-A without BN": {
+      "model": "VGG-A without BN",
+      "learning_rate": "5e-04",
+      "best_validation_accuracy_pct": 57.9,
+      "best_epoch": 76,
+      "final_validation_accuracy_pct": 57.2,
+      "final_train_loss": 0.002434,
+      "final_validation_loss": 3.511417,
+      "max_grad_diff_over_distance": 6.649615,
+      "avg_epoch_time": 2.07367,
+      "train_seconds": 208.38,
+      "model_parameters": 9750922
+    },
+    "VGG-A with BN": {
+      "model": "VGG-A with BN",
+      "learning_rate": "1e-03",
+      "best_validation_accuracy_pct": 65.0,
+      "best_epoch": 76,
+      "final_validation_accuracy_pct": 62.7,
+      "final_train_loss": 0.017942,
+      "final_validation_loss": 2.294106,
+      "max_grad_diff_over_distance": 13.949717,
+      "avg_epoch_time": 2.393686,
+      "train_seconds": 240.24,
+      "model_parameters": 9756426
+    }
+  }
+}

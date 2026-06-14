@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local editor
+.vscode/
+
+# Dataset
+sec1_CIFAR10/data/
+
+# Model weights / heavy artifacts
+**/saved_models/**/*.pt
+**/saved_models/**/*.pth
+**/saved_models/**/history.pt
+**/saved_models/**/*.npy
+
+# Temporary / debug outputs
+sec2_VGG_BatchNorm/saved_models/debug_runs/
+sec2_VGG_BatchNorm/.matplotlib/
+  
